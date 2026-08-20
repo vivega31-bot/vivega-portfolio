@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vivega K | Python Developer & Full-Stack Engineer</title>
+<meta name="description" content="Portfolio of Vivega K, Python Developer and Full-Stack Engineer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#fff;
+  --surface:#fff;
+  --surface2:#f7f5ff;
+  --border:#e8e4f7;
+  --text:#16151f;
+  --muted:#555260;
+  --accent:#6d4aff;
+  --accent2:#a78bfa;
+  --soft:rgba(109,74,255,.09);
+  --dark:#16151f;
+  --max:1120px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:Inter,sans-serif;line-height:1.6;
+  overflow-x:hidden;-webkit-font-smoothing:antialiased
+}
+h1,h2,h3,h4{font-family:"Space Grotesk",sans-serif}
+a{text-decoration:none;color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:var(--max);margin:auto;padding:0 24px}
+section{padding:95px 0;position:relative}
+.eyebrow{
+  font:500 .8rem "JetBrains Mono",monospace;color:var(--accent);
+  display:flex;align-items:center;gap:10px;margin-bottom:14px
+}
+.eyebrow:before{content:"";width:22px;height:1px;background:var(--accent)}
+.section-title{font-size:clamp(1.7rem,3vw,2.25rem);margin-bottom:12px}
+.section-lead{color:var(--muted);max-width:650px;margin-bottom:42px}
+.bg-wash{
+  position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(55% 45% at 85% 0%,rgba(167,139,250,.25),transparent 60%),
+    radial-gradient(45% 35% at 0% 15%,rgba(109,74,255,.10),transparent 60%),
+    #fff
+}
+
+/* NAV */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(255,255,255,.78);backdrop-filter:blur(14px);
+  border-bottom:1px solid transparent;transition:.3s
+}
+header.scrolled{background:rgba(255,255,255,.95);border-color:var(--border)}
+nav.wrap{height:72px;display:flex;align-items:center;justify-content:space-between}
+.logo{font:700 1.45rem "Space Grotesk",sans-serif}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:28px}
+.nav-links a{font-size:.9rem;opacity:.72;position:relative}
+.nav-links a:hover{opacity:1;color:var(--accent)}
+.nav-links a:after{
+  content:"";position:absolute;left:0;bottom:-5px;width:0;height:2px;
+  background:var(--accent);transition:.25s
+}
+.nav-links a:hover:after{width:100%}
+.burger{display:none;background:none;border:0;padding:8px;cursor:pointer}
+.burger span{display:block;width:23px;height:2px;background:var(--text);margin:5px}
+.mobile-panel{
+  display:none;position:fixed;top:72px;left:0;right:0;bottom:0;
+  z-index:99;background:#fff;padding:30px 24px;gap:22px;flex-direction:column
+}
+.mobile-panel.open{display:flex}
+.mobile-panel a{font:600 1.2rem "Space Grotesk",sans-serif}
+@media(max-width:900px){
+  .nav-links{display:none}.burger{display:block}
+}
+
+/* BUTTONS */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:13px 22px;border-radius:12px;font-weight:600;
+  border:1px solid transparent;transition:.2s
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--dark);color:#fff}
+.btn-outline{background:var(--surface2);border-color:var(--border)}
+.btn-outline:hover,.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.btn-ghost{background:#fff;border-color:var(--border)}
+
+/* HERO */
+.hero{
+  min-height:100vh;padding-top:145px;padding-bottom:80px;
+  display:grid;grid-template-columns:1.05fr .95fr;gap:55px;align-items:center
+}
+.hero-hi{font-size:1.05rem;margin-bottom:17px}
+.hero h1{font-size:clamp(2.45rem,5.2vw,3.7rem);line-height:1.08;margin-bottom:22px}
+.accent{color:var(--accent)}
+.hero p{max-width:510px;color:#403e4b;font-size:1.06rem;margin-bottom:30px}
+.hero-actions,.hero-social{display:flex;flex-wrap:wrap;gap:13px}
+.hero-actions{margin-bottom:22px}
+
+/* PROFILE PHOTO */
+.photo-wrap{
+  position:relative;min-height:520px;
+  display:flex;align-items:center;justify-content:center
+}
+.dashed-ring{
+  position:absolute;width:88%;aspect-ratio:1;border:1.5px dashed var(--accent2);
+  border-radius:50%;opacity:.65;animation:spin 40s linear infinite
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.photo-circle{
+  position:relative;width:min(430px,78%);aspect-ratio:1;border-radius:50%;
+  overflow:hidden;background:#f3efff;border:7px solid #fff;
+  box-shadow:0 30px 60px -20px rgba(109,74,255,.35)
+}
+.photo-circle img{
+  width:100%;height:100%;object-fit:cover;object-position:center
+}
+.float-chip{
+  position:absolute;background:#fff;border:1px solid var(--border);
+  border-radius:12px;padding:9px 14px;
+  font:500 .78rem "JetBrains Mono",monospace;
+  box-shadow:0 14px 30px -12px rgba(22,21,31,.18);
+  display:flex;align-items:center;gap:6px;animation:float 5s ease-in-out infinite
+}
+.float-chip .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.chip-1{top:9%;left:2%}
+.chip-2{bottom:12%;right:0;animation-delay:1.2s}
+.chip-3{bottom:2%;left:12%;animation-delay:2.1s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;text-align:center;padding-top:125px}
+  .hero p{margin-left:auto;margin-right:auto}
+  .hero-actions,.hero-social{justify-content:center}
+  .photo-wrap{min-height:430px}
+  .photo-circle{width:min(360px,78%)}
+}
+@media(max-width:600px){.float-chip{display:none}.photo-wrap{min-height:350px}}
+
+/* GENERAL CARDS */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+.about-grid>p{color:var(--muted);font-size:1.03rem}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.stat-card,.t-card,.skill-card,.project-card,.cert-card,.ach-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:14px
+}
+.stat-card{padding:21px}
+.stat-num{font:600 1.7rem "Space Grotesk",sans-serif;color:var(--accent)}
+.stat-label{font-size:.85rem;color:var(--muted)}
+@media(max-width:800px){.about-grid{grid-template-columns:1fr}}
+
+/* EDUCATION */
+.timeline{position:relative;padding-left:32px}
+.timeline:before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:1px;background:var(--border)}
+.t-item{position:relative}
+.t-dot{position:absolute;left:-32px;top:5px;width:11px;height:11px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--soft)}
+.t-card{padding:24px}
+.t-card h3{font-size:1.15rem;margin-bottom:7px}
+.t-meta{color:var(--muted);font-size:.92rem;margin-bottom:14px}
+.cgpa-badge{
+  display:inline-flex;gap:6px;align-items:baseline;
+  background:var(--soft);border:1px solid rgba(109,74,255,.25);
+  color:var(--accent);padding:8px 14px;border-radius:8px;
+  font:500 .88rem "JetBrains Mono",monospace
+}
+.cgpa-badge b{font-size:1.2rem}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.skill-card{padding:23px;transition:.25s}
+.skill-card:hover,.project-card:hover,.ach-card:hover{transform:translateY(-4px);border-color:var(--accent)}
+.skill-card h4{font-size:.98rem;margin-bottom:15px}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  display:inline-block;font:500 .76rem "JetBrains Mono",monospace;
+  color:var(--muted);background:var(--surface2);border:1px solid var(--border);
+  border-radius:8px;padding:6px 9px
+}
+@media(max-width:900px){.skills-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.skills-grid{grid-template-columns:1fr}}
+
+/* TRAINING */
+.training-card{
+  background:linear-gradient(135deg,#fff 0%,#f7f5ff 100%);
+  border:1px solid var(--border);border-radius:20px;padding:38px
+}
+.training-card h3{font-size:1.3rem;margin-bottom:10px}
+.training-card p{color:var(--muted);max-width:760px;margin-bottom:20px}
+
+/* PROJECTS */
+.projects-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.project-card{padding:27px;display:flex;flex-direction:column;gap:15px;transition:.25s}
+.project-tag{font:500 .72rem "JetBrains Mono",monospace;color:var(--accent)}
+.project-card h3{font-size:1.2rem}
+.project-card p{color:var(--muted);flex:1}
+@media(max-width:760px){.projects-grid{grid-template-columns:1fr}}
+
+/* CERTIFICATIONS */
+.cert-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.cert-card{padding:18px 20px;display:flex;justify-content:space-between;gap:12px;align-items:center;transition:.2s}
+.cert-card:hover{border-color:var(--accent);transform:translateY(-3px)}
+.cert-name{font-size:.94rem}
+.cert-org{font-size:.83rem;color:var(--muted)}
+.cert-year{font:500 .78rem "JetBrains Mono",monospace;color:var(--accent);white-space:nowrap}
+@media(max-width:700px){.cert-grid{grid-template-columns:1fr}}
+
+/* ACHIEVEMENTS */
+.ach-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ach-card{padding:25px;transition:.25s}
+.ach-icon{
+  width:38px;height:38px;border-radius:10px;background:var(--soft);color:var(--accent);
+  display:flex;align-items:center;justify-content:center;margin-bottom:15px;
+  font:600 .82rem "JetBrains Mono",monospace
+}
+.ach-card p{color:var(--muted);font-size:.94rem}
+@media(max-width:820px){.ach-grid{grid-template-columns:1fr}}
+
+/* LOOKING FOR + CONTACT */
+.lookingfor,.contact-box{
+  background:var(--surface2);border:1px solid var(--border);border-radius:24px;
+  padding:48px;text-align:center
+}
+.lookingfor p,.contact-box>p{color:var(--muted);max-width:700px;margin:15px auto 0}
+.contact-box{background:linear-gradient(160deg,#f7f5ff,#efe9ff)}
+.contact-box h2{font-size:clamp(1.7rem,4vw,2.4rem);margin-bottom:12px}
+.contact-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:13px;margin:30px 0}
+.contact-meta{
+  display:flex;justify-content:center;flex-wrap:wrap;gap:22px;
+  color:var(--muted);font:500 .82rem "JetBrains Mono",monospace
+}
+footer{padding:30px 0;border-top:1px solid var(--border);text-align:center;color:var(--muted);font-size:.84rem}
+#toTop{
+  position:fixed;right:20px;bottom:20px;width:44px;height:44px;border:0;border-radius:50%;
+  background:var(--dark);color:#fff;font-size:1.1rem;opacity:0;pointer-events:none;
+  transform:translateY(10px);transition:.25s;cursor:pointer
+}
+#toTop.show{opacity:1;pointer-events:auto;transform:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:600px){
+  section{padding:65px 0}
+  .lookingfor,.contact-box{padding:30px 20px}
+  .contact-meta{flex-direction:column;gap:10px}
+}
+</style>
+</head>
+
+<body>
+<div class="bg-wash"></div>
+
+<header id="siteHeader">
+  <nav class="wrap">
+    <a href="#home" class="logo">Vivega<span>.</span></a>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#training">Training</a>
+      <a href="#projects">Projects</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#achievements">Achievements</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<div class="mobile-panel" id="mobilePanel">
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#education">Education</a>
+  <a href="#skills">Skills</a>
+  <a href="#training">Training</a>
+  <a href="#projects">Projects</a>
+  <a href="#certifications">Certifications</a>
+  <a href="#achievements">Achievements</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<main>
+
+<section id="home" class="hero wrap">
+  <div>
+    <div class="hero-hi">Hey, I'm Vivega 👋</div>
+    <h1><span class="accent">Python</span> Developer<br>&amp; Full-Stack Engineer</h1>
+    <p>I'm a Computer Science and Engineering graduate based in Tamil Nadu. I build practical, efficient, and user-focused software solutions.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn btn-primary">Get In Touch</a>
+      <a href="#projects" class="btn btn-outline">Browse Projects</a>
+    </div>
+    <div class="hero-social">
+      <a href="https://www.linkedin.com/in/vivega-k-a10a7a2a0" target="_blank" rel="noopener" class="btn btn-ghost">in&nbsp; LinkedIn</a>
+    </div>
+  </div>
+
+  <div class="photo-wrap">
+    <div class="dashed-ring"></div>
+    <div class="photo-circle">
+      <img src="profile.png" alt="Vivega K profile photo">
+    </div>
+    <div class="float-chip chip-1"><span class="dot"></span>Python</div>
+    <div class="float-chip chip-2"><span class="dot"></span>Django</div>
+    <div class="float-chip chip-3"><span class="dot"></span>React.js</div>
+  </div>
+</section>
+
+<section id="about" class="wrap">
+  <div class="eyebrow">01 / About</div>
+  <div class="about-grid">
+    <p>An enthusiastic and motivated Computer Science and Engineering graduate with a strong interest in Python development and full-stack application development. I have developed skills in Python, Django, SQL, REST APIs, frontend technologies, and database management through academic projects and professional training. I enjoy solving programming problems, learning new technologies, and turning ideas into functional applications.</p>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="stat-num">8.8</div><div class="stat-label">CGPA</div></div>
+      <div class="stat-card"><div class="stat-num">2026</div><div class="stat-label">Graduating</div></div>
+      <div class="stat-card"><div class="stat-num">8+</div><div class="stat-label">Certifications</div></div>
+      <div class="stat-card"><div class="stat-num">2</div><div class="stat-label">Academic Projects</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="education" class="wrap">
+  <div class="eyebrow">02 / Education</div>
+  <h2 class="section-title">Academic background</h2>
+  <div class="timeline">
+    <div class="t-item">
+      <div class="t-dot"></div>
+      <div class="t-card">
+        <h3>Bachelor of Computer Science and Engineering</h3>
+        <div class="t-meta">Anna University — PSN Institute of Technology and Science · 2022–2026</div>
+        <div class="cgpa-badge">CGPA <b>8.8</b> / 10</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="wrap">
+  <div class="eyebrow">03 / Skills</div>
+  <h2 class="section-title">Technical skills</h2>
+  <p class="section-lead">Tools and technologies I've applied through coursework and hands-on training.</p>
+  <div class="skills-grid">
+    <div class="skill-card"><h4>Programming Languages</h4><div class="chip-row"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">JavaScript</span><span class="chip">HTML</span><span class="chip">CSS</span></div></div>
+    <div class="skill-card"><h4>Databases</h4><div class="chip-row"><span class="chip">MySQL</span><span class="chip">SQLite</span><span class="chip">PostgreSQL</span></div></div>
+    <div class="skill-card"><h4>Frameworks &amp; Libraries</h4><div class="chip-row"><span class="chip">Django</span><span class="chip">NumPy</span><span class="chip">Pandas</span><span class="chip">React.js</span><span class="chip">Node.js</span></div></div>
+    <div class="skill-card"><h4>Tools &amp; Platforms</h4><div class="chip-row"><span class="chip">Git</span><span class="chip">Jupyter Notebook</span><span class="chip">VS Code</span></div></div>
+    <div class="skill-card"><h4>Core Concepts</h4><div class="chip-row"><span class="chip">OOP</span><span class="chip">REST API Development</span><span class="chip">File Handling</span><span class="chip">Data Structures</span><span class="chip">Database Integration</span></div></div>
+  </div>
+</section>
+
+<section id="training" class="wrap">
+  <div class="eyebrow">04 / Training</div>
+  <div class="training-card">
+    <h3>Full-Stack Development Training</h3>
+    <p>Completed a Full Stack Development course at Besant Technologies, gaining practical knowledge in Python, Django, React.js, Node.js, SQL, HTML, CSS, JavaScript, REST APIs, and database integration.</p>
+    <div class="chip-row"><span class="chip">Python</span><span class="chip">Django</span><span class="chip">React.js</span><span class="chip">Node.js</span><span class="chip">SQL</span><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">REST APIs</span><span class="chip">Database Integration</span></div>
+  </div>
+</section>
+
+<section id="projects" class="wrap">
+  <div class="eyebrow">05 / Projects</div>
+  <h2 class="section-title">Academic projects</h2>
+  <p class="section-lead">Hands-on work completed as part of coursework and the Naan Mudhalvan program.</p>
+  <div class="projects-grid">
+    <div class="project-card">
+      <span class="project-tag">// database-driven</span>
+      <h3>Lease Management</h3>
+      <p>Completed an academic project focused on Lease Management under the Naan Mudhalvan program.</p>
+      <div class="chip-row"><span class="chip">Python</span><span class="chip">Database Integration</span></div>
+      <a href="#contact" class="btn btn-outline">View Project</a>
+    </div>
+    <div class="project-card">
+      <span class="project-tag">// data &amp; technology</span>
+      <h3>UPI Fraud Detection</h3>
+      <p>Completed an academic project focused on detecting fraudulent UPI transactions.</p>
+      <div class="chip-row"><span class="chip">Python</span><span class="chip">Data Analysis</span></div>
+      <a href="#contact" class="btn btn-outline">View Project</a>
+    </div>
+  </div>
+</section>
+
+<section id="certifications" class="wrap">
+  <div class="eyebrow">06 / Certifications</div>
+  <h2 class="section-title">Certifications</h2>
+  <div class="cert-grid">
+    <div class="cert-card"><div><div class="cert-name">Python Programming in Website Development</div><div class="cert-org">Certification</div></div><div class="cert-year">2023</div></div>
+    <div class="cert-card"><div><div class="cert-name">Web Development</div><div class="cert-org">Technovision</div></div><div class="cert-year">2024</div></div>
+    <div class="cert-card"><div><div class="cert-name">Full Stack Developer</div><div class="cert-org">CADD Expert</div></div><div class="cert-year">2025</div></div>
+    <div class="cert-card"><div><div class="cert-name">Cybersecurity</div><div class="cert-org">Naan Mudhalvan</div></div><div class="cert-year">—</div></div>
+    <div class="cert-card"><div><div class="cert-name">Microsoft Office Essential</div><div class="cert-org">Naan Mudhalvan</div></div><div class="cert-year">—</div></div>
+    <div class="cert-card"><div><div class="cert-name">Python</div><div class="cert-org">Besant Technologies</div></div><div class="cert-year">2026</div></div>
+    <div class="cert-card"><div><div class="cert-name">SQL</div><div class="cert-org">Besant Technologies</div></div><div class="cert-year">2026</div></div>
+    <div class="cert-card"><div><div class="cert-name">Frontend</div><div class="cert-org">Besant Technologies</div></div><div class="cert-year">2026</div></div>
+  </div>
+</section>
+
+<section id="achievements" class="wrap">
+  <div class="eyebrow">07 / Achievements</div>
+  <h2 class="section-title">Achievements &amp; activities</h2>
+  <div class="ach-grid">
+    <div class="ach-card"><div class="ach-icon">&lt;/&gt;</div><p>Participated in coding hackathons.</p></div>
+    <div class="ach-card"><div class="ach-icon">{ }</div><p>Solved programming problems using Python.</p></div>
+    <div class="ach-card"><div class="ach-icon">DB</div><p>Built academic mini-projects using Python scripting and database integration.</p></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="lookingfor">
+    <div class="eyebrow" style="justify-content:center">What I'm looking for</div>
+    <h2 class="section-title">Where I want to grow</h2>
+    <p>I am looking for opportunities as a Python Developer, Backend Developer, Full-Stack Developer, or Software Engineer where I can apply my technical knowledge, strengthen my development skills, contribute to real-world projects, and continue learning modern technologies.</p>
+  </div>
+</section>
+
+<section id="contact" class="wrap">
+  <div class="contact-box">
+    <div class="eyebrow" style="justify-content:center">Get in touch</div>
+    <h2>Let's build something together</h2>
+    <p>I'm open to opportunities where I can learn, contribute, and grow as a software developer.</p>
+    <div class="contact-actions">
+      <a href="mailto:velvivega31@gmail.com" class="btn btn-primary">Email Me</a>
+      <a href="https://www.linkedin.com/in/vivega-k-a10a7a2a0" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn</a>
+    </div>
+    <div class="contact-meta">
+      <span>✉ velvivega31@gmail.com</span>
+      <span>☎ +91-6379899883</span>
+      <span>📍 Tenkasi, Tamil Nadu</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer><div class="wrap">© 2026 Vivega K. Built with HTML, CSS &amp; JavaScript.</div></footer>
+<button id="toTop" aria-label="Scroll to top">↑</button>
+
+<script>
+const header=document.getElementById("siteHeader");
+const toTop=document.getElementById("toTop");
+window.addEventListener("scroll",()=>{
+  header.classList.toggle("scrolled",window.scrollY>20);
+  toTop.classList.toggle("show",window.scrollY>500);
+});
+
+const burger=document.getElementById("burger");
+const panel=document.getElementById("mobilePanel");
+burger.addEventListener("click",()=>{
+  const open=panel.classList.toggle("open");
+  burger.setAttribute("aria-expanded",open);
+});
+panel.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{
+  panel.classList.remove("open");
+  burger.setAttribute("aria-expanded","false");
+}));
+
+toTop.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
+</script>
+</body>
+</html>
